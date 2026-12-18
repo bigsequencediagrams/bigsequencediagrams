@@ -1,0 +1,11 @@
+{
+  "name": "@bsd-js-workspace",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "workspaces": [
+    "packages/core",
+    "packages/viewer",
+    "packages/workspace"
+  ]
+}

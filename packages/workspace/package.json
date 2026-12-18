@@ -1,0 +1,13 @@
+{
+  "name": "@bsdjs/workspace",
+  "version": "0.1.0",
+  "type": "module",
+  "dependencies": {
+    "@bsdjs/core": "0.1.0",
+    "@umljs/workspace": "0.1.0"
+  },
+  "exports": {
+    ".": "./src/workspace.js",
+    "./workspace.css": "./src/workspace.css"
+  }
+}

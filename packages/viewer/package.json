@@ -1,0 +1,14 @@
+{
+  "name": "@bsdjs/viewer",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "dependencies": {
+    "@bsdjs/core": "0.1.0",
+    "@grafjs/viewer": "0.1.0",
+    "@umljs/core": "0.1.0",
+    "@umljs/text": "0.1.0"
+  }
+}
