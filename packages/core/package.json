@@ -1,0 +1,12 @@
+{
+  "name": "@bsdjs/core",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "dependencies": {
+    "@umljs/core": "0.1.0",
+    "@umljs/text": "0.1.0"
+  }
+}

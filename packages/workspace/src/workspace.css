@@ -1,0 +1,8 @@
+.graf-viewer .bsd-group-toggle { opacity: 0; pointer-events: none; }
+.graf-viewer .bsd-group-toggle.is-visible,
+.graf-viewer .bsd-group-toggle:focus-visible { opacity: 1; pointer-events: all; }
+.graf-viewer .bsd-section-toggle { opacity: 0; pointer-events: none; }
+.graf-viewer .bsd-section-toggle.is-visible,
+.graf-viewer .bsd-section-toggle:focus-visible { opacity: 1; pointer-events: all; }
+.bsd-text-tabs.ab-bar { flex: none; padding: 4px 8px; border-bottom: 1px solid #e0e0e0; background: #fafafa; }
+.bsd-text-tabs .ab-item[aria-pressed="true"] { background: #e8f0fe; color: #1a73e8; font-weight: 600; }
