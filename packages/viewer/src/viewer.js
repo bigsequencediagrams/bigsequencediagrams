@@ -28,8 +28,6 @@ export class BSDViewer extends UMLViewer {
 		this.collapsedSections = new Set();
 		this.collapseInternalMessages = false;
 		this.hideNonParticipants = false;
-		this.sourceGraf = this.graf;
-		this.displayGraf = this.graf;
 		this._createMessageNavigation();
 		this._createCollapseMessagesToggle();
 		this._createNonParticipantsToggle();
@@ -87,7 +85,7 @@ export class BSDViewer extends UMLViewer {
 		this.collapsedSections = new Set(Array.isArray(state.collapsedSections) ? state.collapsedSections : []);
 		this.collapseInternalMessages = Boolean(state.collapseInternalMessages);
 		this.hideNonParticipants = Boolean(state.hideNonParticipants);
-		if (this.sourceGraf) this.displayGraf = this._createDisplayGraf(this.sourceGraf);
+		if (this.sourceGraf) this._refreshDisplayGraf({ captureAutoLayout: false });
 		this.actions.notify();
 	}
 
@@ -246,9 +244,8 @@ export class BSDViewer extends UMLViewer {
 			checked: () => this[prop],
 			run: () => {
 				this[prop] = !this[prop];
-				this.displayGraf = this._createDisplayGraf(this.sourceGraf);
 				this._autoFit = false;
-				this.render();
+				this._refreshDisplayGraf({ captureAutoLayout: false });
 				this._persistViewerState();
 			},
 		});
@@ -413,9 +410,8 @@ export class BSDViewer extends UMLViewer {
 
 	_refreshAfterCollapseAll() {
 		this.selection = null;
-		this.displayGraf = this._createDisplayGraf(this.sourceGraf);
 		this._autoFit = false;
-		this.render();
+		this._refreshDisplayGraf({ captureAutoLayout: false });
 		this._syncCollapseAllControls();
 		this._persistViewerState();
 	}
@@ -423,12 +419,17 @@ export class BSDViewer extends UMLViewer {
 	setGraf(graf, options = {}) {
 		if (!this.collapsedGroups) return super.setGraf(graf, options);
 		const { fit = false, ...setOptions } = options;
-		this.sourceGraf = graf;
-		this.displayGraf = this._createDisplayGraf(graf);
-		super.setGraf(graf, { ...setOptions, fit: false });
+		this.setSourceGraf(graf);
+		this._refreshDisplayGraf(setOptions);
 		if (fit) this.emit('fitrequest');
 		this._syncCollapseAllControls();
 		this._persistViewerState();
+	}
+
+	_refreshDisplayGraf(options = {}) {
+		if (!this.sourceGraf) return;
+		const graf = this._createDisplayGraf(this.sourceGraf);
+		this.setDisplayGraf(graf === this.sourceGraf ? this.sourceGraf.clone() : graf, { ...options, fit: false });
 	}
 
 	setSources(sources, options = {}) {
@@ -732,9 +733,8 @@ export class BSDViewer extends UMLViewer {
 		if (this.collapsedGroups.has(id)) this.collapsedGroups.delete(id);
 		else this.collapsedGroups.add(id);
 		this.selection = null;
-		this.displayGraf = this._createDisplayGraf(this.sourceGraf);
 		this._autoFit = false;
-		this.render();
+		this._refreshDisplayGraf({ captureAutoLayout: false });
 		this._syncCollapseAllControls();
 		this._persistViewerState();
 		return true;
@@ -745,9 +745,8 @@ export class BSDViewer extends UMLViewer {
 		if (this.collapsedSections.has(id)) this.collapsedSections.delete(id);
 		else this.collapsedSections.add(id);
 		this.selection = null;
-		this.displayGraf = this._createDisplayGraf(this.sourceGraf);
 		this._autoFit = false;
-		this.render();
+		this._refreshDisplayGraf({ captureAutoLayout: false });
 		this._syncCollapseAllControls();
 		this._persistViewerState();
 		return true;
